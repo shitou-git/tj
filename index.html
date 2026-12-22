@@ -73,8 +73,10 @@
   .piece .p{font-size:11.5px;font-weight:700;line-height:1.25;opacity:0;}
   .piece.show .f,.piece.show .p{opacity:.9;}
   .piece.hide-f .f{display:none;}
-  .sep-h{position:absolute;left:0;right:0;top:var(--side);height:1.5px;background:#334155;z-index:3;}
-  .sep-v{position:absolute;top:0;bottom:0;left:var(--side);width:1.5px;background:#334155;z-index:3;}
+  .sep-h{position:absolute;left:0;right:0;top:var(--side);height:1.5px;background:#334155;z-index:3;display:none;}
+  .sep-v{position:absolute;top:0;bottom:0;left:var(--side);width:1.5px;background:#334155;z-index:3;display:none;}
+  .one-stage.split .sep-h{display:block;}
+  .one-stage.split .sep-v{display:block;}
   .one-stage.assembled .sep-v{display:none;}
   .front-label{position:absolute;left:0;top:0;width:calc(var(--side) + var(--green-w) + var(--orange-w));height:var(--side);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1e3a8a;z-index:3;text-shadow:0 0 2px rgba(255,255,255,.8);}
   .front-label span{font-size:11px;line-height:1.3;}
@@ -374,19 +376,22 @@ GROUPS.forEach(g=>{
     const dimTop=card.querySelector('.dim-top');
     const dimLeft=card.querySelector('.dim-left');
     const pieces=card.querySelectorAll('.piece');
-    let step=0; // 0 只有线；1 显示部分积；2 拼接
+    let step=0; // 0 空白（无线）；1 显示部分积；2 拼接
     modelBtn.addEventListener('click',()=>{
       step=(step+1)%3;
       if(step===0){
         pieces.forEach(p=>p.classList.remove('show'));
         stage.classList.remove('assembled'); dimStage.classList.remove('assembled');
+        stage.classList.remove('split');
         modelBtn.textContent='显示部分积';
         dimTop.textContent=x; dimLeft.textContent=y;
       }else if(step===1){
+        stage.classList.add('split');
         pieces.forEach(p=>p.classList.add('show'));
         modelBtn.textContent='拼接图形';
       }else{
         pieces.forEach(p=>p.classList.remove('show'));
+        stage.classList.remove('split');
         stage.classList.add('assembled'); dimStage.classList.add('assembled');
         modelBtn.textContent='还原图形';
         dimTop.textContent=frontSide; dimLeft.textContent=B;
