@@ -69,17 +69,18 @@
   .one-stage::after{content:"";position:absolute;inset:0;border:1.5px solid #334155;z-index:4;pointer-events:none;}
   .one-stage.assembled::after{inset:0 0 var(--orange-h) 0;}
   .piece{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:3px;border:1px solid transparent;}
-  .piece .f{font-size:10px;line-height:1.2;opacity:0;}
+  .piece .f{font-size:9.5px;line-height:1.15;opacity:0;white-space:nowrap;letter-spacing:-.2px;}
   .piece .p{font-size:11.5px;font-weight:700;line-height:1.25;opacity:0;}
   .piece.show .f,.piece.show .p{opacity:.9;}
   .piece.hide-f .f{display:none;}
+  .piece.show .f{opacity:1;}
   .sep-h{position:absolute;left:0;right:0;top:var(--side);height:1.5px;background:#334155;z-index:3;display:none;}
   .sep-v{position:absolute;top:0;bottom:0;left:var(--side);width:1.5px;background:#334155;z-index:3;display:none;}
   .one-stage.split .sep-h{display:block;}
   .one-stage.split .sep-v{display:block;}
   .one-stage.assembled .sep-v{display:none;}
   .front-label{position:absolute;left:0;top:0;width:calc(var(--side) + var(--green-w) + var(--orange-w));height:var(--side);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1e3a8a;z-index:3;text-shadow:0 0 2px rgba(255,255,255,.8);}
-  .front-label span{font-size:11px;line-height:1.3;}
+  .front-label span{font-size:12px;line-height:1.3;}
   .front-label b{font-size:13px;}
   .one-stage.assembled .front-label{display:flex;}
   .p-blue{left:0;top:0;width:var(--side);height:var(--side);background:transparent;color:#1e40af;}
@@ -352,10 +353,10 @@ GROUPS.forEach(g=>{
           <div class="one-stage">
             <div class="sep-h"></div><div class="sep-v"></div>
             <div class="piece p-blue" title="${B}×${B}=${tl}"><div class="f">${B}×${B}</div><div class="p">${tl}</div></div>
-            <div class="piece p-green ${fHide?'hide-f':''}" title="${a}×${B}=${tr}"><div class="f">${a}×${B}</div><div class="p">${tr}</div></div>
-            <div class="piece p-orange ${narrowH?'hide-f':''}" title="${B}×${b}=${bl}"><div class="f">${B}×${b}</div><div class="p">${bl}</div></div>
-            <div class="piece p-pink ${fHide?'hide-f':''}" title="${a}×${b}=${br}"><div class="f">${a}×${b}</div><div class="p">${br}</div></div>
-            <div class="front-label"><span>前段面积 ${B}×${frontSide}</span><b>${mainArea}</b></div>
+            <div class="piece p-green" title="${a}×${B}=${tr}"><div class="f">${a}×${B}</div><div class="p">${tr}</div></div>
+            <div class="piece p-orange" title="${B}×${b}=${bl}"><div class="f">${B}×${b}</div><div class="p">${bl}</div></div>
+            <div class="piece p-pink" title="${a}×${b}=${br}"><div class="f">${a}×${b}</div><div class="p">${br}</div></div>
+            <div class="front-label"><span>${B}×${frontSide}</span><b>${mainArea}</b></div>
           </div>
         </div>
       </div>
