@@ -61,8 +61,15 @@
   .model-btn{border:1px solid #fdba74;background:#fff;border-radius:8px;padding:5px 10px;font-size:11.5px;cursor:pointer;color:#9a3412;white-space:nowrap;}
   .model-btn:hover{background:#fff7ed;}
   .dim-stage{position:relative;align-self:flex-start;display:inline-block;margin:22px 0 0 24px;}
-  .dim-top{position:absolute;top:-18px;left:50%;transform:translateX(-50%);text-align:center;font-size:11px;color:#475569;white-space:nowrap;}
-  .dim-left{position:absolute;left:-22px;top:0;bottom:0;display:flex;align-items:center;font-size:11px;color:#475569;}
+  .dim-top{position:absolute;top:-18px;left:0;right:0;display:flex;justify-content:center;font-size:11px;color:#475569;white-space:nowrap;}
+  .dim-top-seg{display:none;width:100%;}
+  .dim-top-seg i{display:block;text-align:center;font-style:normal;}
+  .dim-left{position:absolute;left:-22px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#475569;}
+  .dim-left-seg{display:none;flex-direction:column;width:100%;height:100%;}
+  .dim-left-seg i{display:flex;flex:0 0 auto;align-items:center;justify-content:center;font-style:normal;}
+  .dim-stage.seg .dim-top-single,.dim-stage.seg .dim-left-single{display:none;}
+  .dim-stage.seg .dim-top-seg{display:flex;}
+  .dim-stage.seg .dim-left-seg{display:flex;}
   .dim-stage.assembled .dim-left{bottom:var(--orange-h);}
   .one-stage{position:relative;height:calc(var(--side) + var(--orange-h));width:calc(var(--side) + var(--green-w));background:#f8fafc;}
   .one-stage.assembled{width:calc(var(--side) + var(--green-w) + var(--orange-w));height:calc(var(--side) + var(--orange-h));}
@@ -348,8 +355,8 @@ GROUPS.forEach(g=>{
           <button class="model-btn" type="button">显示部分积</button>
         </div>
         <div class="dim-stage" style="--side:${side}px;--green-w:${greenW.toFixed(1)}px;--orange-w:${orangeW.toFixed(1)}px;--orange-h:${orangeH.toFixed(1)}px">
-          <div class="dim-top">${x}</div>
-          <div class="dim-left">${y}</div>
+          <div class="dim-top"><span class="dim-top-single">${x}</span><span class="dim-top-seg"><i style="width:${side}px">${B}</i><i style="width:${greenW.toFixed(1)}px">${a}</i></span></div>
+          <div class="dim-left"><span class="dim-left-single">${y}</span><span class="dim-left-seg"><i style="height:${side}px">${B}</i><i style="height:${orangeH.toFixed(1)}px">${b}</i></span></div>
           <div class="one-stage">
             <div class="sep-h"></div><div class="sep-v"></div>
             <div class="piece p-blue" title="${B}×${B}=${tl}"><div class="f">${B}×${B}</div><div class="p">${tl}</div></div>
@@ -374,8 +381,8 @@ GROUPS.forEach(g=>{
     const stage=card.querySelector('.one-stage');
     const dimStage=card.querySelector('.dim-stage');
     const modelBtn=card.querySelector('.model-btn');
-    const dimTop=card.querySelector('.dim-top');
-    const dimLeft=card.querySelector('.dim-left');
+    const dimTop=card.querySelector('.dim-top-single');
+    const dimLeft=card.querySelector('.dim-left-single');
     const pieces=card.querySelectorAll('.piece');
     let step=0; // 0 空白（无线）；1 显示部分积；2 拼接
     modelBtn.addEventListener('click',()=>{
@@ -383,16 +390,16 @@ GROUPS.forEach(g=>{
       if(step===0){
         pieces.forEach(p=>p.classList.remove('show'));
         stage.classList.remove('assembled'); dimStage.classList.remove('assembled');
-        stage.classList.remove('split');
+        stage.classList.remove('split'); dimStage.classList.remove('seg');
         modelBtn.textContent='显示部分积';
         dimTop.textContent=x; dimLeft.textContent=y;
       }else if(step===1){
-        stage.classList.add('split');
+        stage.classList.add('split'); dimStage.classList.add('seg');
         pieces.forEach(p=>p.classList.add('show'));
         modelBtn.textContent='拼接图形';
       }else{
         pieces.forEach(p=>p.classList.remove('show'));
-        stage.classList.remove('split');
+        stage.classList.remove('split'); dimStage.classList.remove('seg');
         stage.classList.add('assembled'); dimStage.classList.add('assembled');
         modelBtn.textContent='还原图形';
         dimTop.textContent=frontSide; dimLeft.textContent=B;
